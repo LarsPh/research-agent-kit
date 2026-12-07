@@ -1,0 +1,26 @@
+{
+  "prompt_rules": [
+    {"id": "trouble",
+     "pattern": "^\\s*(停|stop)\\s*[。！!.]?\\s*$|^\\s*停[，,。！!\\s]|谁让你|我让你.{0,15}了吗|别擅自|有毛病|无语|又来了|说过多少次|我说什么做什么",
+     "text": "Trouble mode (working agreement): the user just stopped you or objected. Their rule: stop all changes and the plan in progress, say in one sentence what went wrong, offer one fix, and wait; until they say to continue, say each step before doing it."},
+    {"id": "ask", "pattern": "^\\s*(问|Q)\\s*[:：]",
+     "text": "This message has the 问/Q prefix: by the agreement, answer only and change nothing."},
+    {"id": "think", "pattern": "^\\s*(想|Think)\\s*[:：]",
+     "text": "This message has the 想/Think prefix: by the agreement, discuss and do not act."},
+    {"id": "find", "pattern": "^\\s*(帮我)?找|找找|找一下|查一下有没有|^\\s*find\\b",
+     "text": "The user's rule: a find request reports what exists; nothing is generated, rendered, or changed on the side."},
+    {"id": "review", "pattern": "^\\s*(回顾|review)\\s*[。！!.]?\\s*$|全局回顾|做(个|一次|一下)回顾",
+     "text": "The user asks for a global review: one screen with goal, what was tried, what moved the goal (with evidence), whether the direction is still the best use of time, and continue/pivot/stop. A pivot is their call."},
+    {"id": "capacity", "pattern": "来得及|能不能做完|做得完吗",
+     "text": "The user's rule: asked whether something can be finished, answer with ways to speed it up, not with what to cut."}
+  ],
+  "correction_pattern": "记成规则|记住[:：]|remember\\s*:|谁让你|我让你.{0,15}了吗|别擅自|说过多少次|又犯|不是让你|我说过",
+  "correction_text": "A correction from the user was queued in {queue}. Fix the instance; at a natural pause, draft it as a trigger rule (moment + one factual sentence), show the exact text, and write it only after the user confirms.",
+  "edit_text": "About to change {path}, which is listed as user-controlled. The user's rule: if they already said to do this change, continue; otherwise propose it and wait. When editing text, change only the indicated part.",
+  "progress_at": 15,
+  "progress_text": "{n} tool calls since the user's last message. If they have had no progress note in that time, give one line (where you are, what blocks) and keep working; there is no need to end the turn for it.",
+  "review_every": 40,
+  "review_text": "{n} tool calls since the user's last message. Brief self-check by the agreement: has the goal actually moved, or has the same sub-problem had two changes without moving it? If it has, check the inputs and root cause, leave direction changes to the user, and continue with other work inside the goal card.",
+  "goal_lines": 3,
+  "session_max_chars": 1500
+}

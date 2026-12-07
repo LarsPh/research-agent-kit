@@ -1,0 +1,4 @@
+interface:
+  display_name: "Working Agreement"
+  short_description: "Act or propose by situation, stop on objection, keep the goal in view, turn corrections into rules."
+  default_prompt: "Use $working-agreement to set up a goal card for this research line and follow our working agreement."
