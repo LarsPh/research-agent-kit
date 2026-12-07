@@ -85,10 +85,12 @@ npx skills add LarsPh/research-agent-kit -g -a claude-code -s graphics-debug -y 
 npx skills add LarsPh/research-agent-kit -g -a claude-code -s long-run-experiments -y --copy
 ```
 
-与 agent 的协作约定（hook 脚本只依赖 Python 3，可选，见 skill 内 `references/claude-code-hooks.md`）：
+与 agent 的协作约定（Codex、Claude Code、Gemini CLI 通用；可选的 hook 脚本只依赖 Python 3，见 skill 内
+`references/hooks.md`，没有 hook 的环境用 `references/no-hooks.md`）：
 
 ```sh
 npx skills add LarsPh/research-agent-kit -g -a claude-code -s working-agreement -y --copy
+npx skills add LarsPh/research-agent-kit -g -a codex -s working-agreement -y --copy
 ```
 
 报告与表达类（建议一起安装。`academic-slides` 会读取两个表达类 skill，只调整版式时则不会；做日语 slides 时还会读取 `cgg-japanese-slides`）：

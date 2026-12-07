@@ -95,10 +95,12 @@ Unattended long runs (scripts need only Python 3; the two Claude Code hooks are 
 npx skills add LarsPh/research-agent-kit -g -a claude-code -s long-run-experiments -y --copy
 ```
 
-Working agreement with the agent (the hook script needs only Python 3 and is optional, see the skill's `references/claude-code-hooks.md`):
+Working agreement with the agent (works for Codex, Claude Code, and Gemini CLI; the optional hook script needs
+only Python 3, see the skill's `references/hooks.md`, and agents without hooks use `references/no-hooks.md`):
 
 ```sh
 npx skills add LarsPh/research-agent-kit -g -a claude-code -s working-agreement -y --copy
+npx skills add LarsPh/research-agent-kit -g -a codex -s working-agreement -y --copy
 ```
 
 Presentation and expression (install together; `academic-slides` reads the expression skills by relative

@@ -29,9 +29,10 @@ from the queue. If it conflicts with an existing rule, show both and ask which w
 - `path` rules: add the path fragment to `.agent/controlled-paths.txt`.
 - `situation` rules: one line each in `.agent/triggers.md` as `- <moment> → <what to do>`; the hook
   re-injects this file at session start and after compaction, so keep it under about 1,500 characters.
+  Without hooks, add the line to the always-loaded instructions instead ([no-hooks.md](no-hooks.md)).
 
-Rules that hold across projects go to the user-level file (`~/.claude/working-agreement.json` for prompt
-rules) after the user says so. Project specifics never go there.
+Rules that hold across projects go to the user-level file (`~/.agent/agreement.json` for prompt rules)
+after the user says so. Project specifics never go there.
 
 ## Keep the set small
 

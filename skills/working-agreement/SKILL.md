@@ -1,6 +1,6 @@
 ---
 name: working-agreement
-description: Keeps an agent inside the user's working agreement during long research collaboration. Decides when to act and when to propose by situation, switches to a stop-and-confirm mode as soon as the user objects, keeps a goal card and runs a global review when work circles a local problem, and turns the user's corrections into confirmed, trigger-bound rules instead of a growing rule list. Optional Claude Code hooks inject each rule at the moment it applies. Use when starting a research line or project with an agent, when the user corrects, stops, or scolds the agent, when the same mistake recurs, or when work runs while the user is away. Triggers include 别擅自, 谁让你, 我让你…了吗, 停, 记成规则, 目标卡, 回顾, 跑偏, 又犯了.
+description: Keeps an agent inside the user's working agreement during long research collaboration. Decides when to act and when to propose by situation, switches to a stop-and-confirm mode as soon as the user objects, keeps a goal card and runs a global review when work circles a local problem, and turns the user's corrections into confirmed, trigger-bound rules instead of a growing rule list. Optional hooks for Claude Code, Codex, and Gemini CLI inject each rule at the moment it applies. Use when starting a research line or project with an agent, when the user corrects, stops, or scolds the agent, when the same mistake recurs, or when work runs while the user is away. Triggers include 别擅自, 谁让你, 我让你…了吗, 停, 记成规则, 目标卡, 回顾, 跑偏, 又犯了.
 ---
 
 # Working Agreement
@@ -72,12 +72,14 @@ Lead with the result or the one thing the user must do. One item per message, wi
 claim carries its evidence (log with time, image, link) or is marked unverified. No narration of work
 without results and no defensive phrasing.
 
-## Optional Claude Code Hooks
+## Hooks, or Their Absence
 
-`scripts/agreement_hook.py` injects the matching rule at its moment (a prefix or objection in the user's
-message, an edit to a path the user controls, a long silent stretch, a review threshold that also restates
-the goal) and queues corrections for review. It never blocks and stays silent otherwise. Install and side
-effects: [claude-code-hooks.md](references/claude-code-hooks.md).
+Where the agent supports hooks (Claude Code, Codex, Gemini CLI), `scripts/agreement_hook.py` injects the
+matching rule at its moment (a prefix or objection in the user's message, an edit to a path the user
+controls, a long silent stretch, a review threshold that also restates the goal) and queues corrections for
+review. It never blocks and stays silent otherwise: [hooks.md](references/hooks.md). Where it does not
+(hosted chat threads, IDE agents), paste the short trigger block from [no-hooks.md](references/no-hooks.md)
+into the instructions the agent always loads.
 
 ## Done When
 

@@ -93,3 +93,21 @@ def test_project_rules_override_and_bad_input(proj, sid):
     assert call("UserPromptSubmit", proj, sid, prompt="帮我找一下") == ""
     res = subprocess.run([sys.executable, str(HOOK)], input=b"not json", capture_output=True)
     assert res.returncode == 0 and res.stdout == b""
+
+
+def test_codex_apply_patch_paths(proj, sid):
+    (proj / ".agent/controlled-paths.txt").write_text("site/\n", encoding="utf-8")
+    patch = ("*** Begin Patch\n*** Update File: site/index.html\n@@\n-a\n+b\n"
+             "*** Add File: scripts/new.py\n+print(1)\n*** End Patch\n")
+    out = call("PreToolUse", proj, sid, tool_name="apply_patch", tool_input={"command": patch})
+    assert "site/index.html" in out and "scripts/new.py" not in out
+
+
+def test_gemini_event_names(proj, sid):
+    assert "Trouble mode" in call("BeforeAgent", proj, sid, prompt="谁让你改的")
+    outs = [call("AfterTool", proj, sid, tool_name="write_file") for _ in range(15)]
+    assert "give one line" in outs[-1]
+
+
+def test_unknown_event_is_silent(proj, sid):
+    assert call("Notification", proj, sid, prompt="停") == ""
