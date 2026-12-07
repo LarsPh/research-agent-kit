@@ -1,4 +1,4 @@
-"""Tests for skills/working-agreement/scripts/agreement_hook.py."""
+"""Tests for skills/intent-keeper/scripts/intent_keeper_hook.py."""
 import json
 import subprocess
 import sys
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-HOOK = Path(__file__).resolve().parent.parent / "skills/working-agreement/scripts/agreement_hook.py"
+HOOK = Path(__file__).resolve().parent.parent / "skills/intent-keeper/scripts/intent_keeper_hook.py"
 
 
 def call(event, cwd, sid, **fields):
@@ -83,11 +83,11 @@ def test_session_start_is_silent_without_files_and_capped(proj, sid):
     (proj / ".agent/triggers.md").write_text("\n".join(f"- moment {i} → do {i} " + "x" * 80 for i in range(40)),
                                               encoding="utf-8")
     out = call("SessionStart", proj, sid, source="compact")
-    assert out.startswith("[working agreement") and len(out) <= 1500
+    assert out.startswith("[intent-keeper") and len(out) <= 1500
 
 
 def test_project_rules_override_and_bad_input(proj, sid):
-    (proj / ".agent/agreement.json").write_text(json.dumps({"prompt_rules": [
+    (proj / ".agent/intent-keeper.json").write_text(json.dumps({"prompt_rules": [
         {"id": "find", "pattern": "^搜", "text": "custom find"}]}, ensure_ascii=False), encoding="utf-8")
     assert call("UserPromptSubmit", proj, sid, prompt="搜一下") == "custom find"
     assert call("UserPromptSubmit", proj, sid, prompt="帮我找一下") == ""

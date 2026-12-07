@@ -37,7 +37,7 @@
 | [cgg-academic-english](skills/cgg-academic-english/SKILL.md) | 撰写或检查英文论文、博论、摘要、概要 | 实验室规范，取自审阅者的书面意见：故事线、可读性、自足的背景说明、主张与证据、结论 |
 | [graphics-debug](skills/graphics-debug/SKILL.md) | 渲染、重建、位姿或并排对比看着不对 | 从图上看到的异常推出按顺序排好的候补原因，再逐个用数值检查确认 |
 | [long-run-experiments](skills/long-run-experiments/SKILL.md) | 实验要无人值守地长跑（挂一晚上、夜间实验），或有排队任务时 GPU 空闲 | 无人值守跑实验：任务脱离会话运行并留完成标记，GPU 任务队列，问题只在必须时才阻塞、其余按默认继续，不轮询也能自动恢复，报告前过一遍检查 |
-| [working-agreement](skills/working-agreement/SKILL.md) | 开始和 agent 做一条研究线；你叫停、纠正或不满（停、别擅自、记成规则）；工作在局部问题上打转 | 按情境决定直接做还是先提议，被叫停后先停再确认，用目标卡和全局回顾防止跑偏，把纠正整理成经你确认的触发规则；可选 hook 在规则适用的时刻注入 |
+| [intent-keeper](skills/intent-keeper/SKILL.md) | 开始和 agent 做一条研究线；你叫停、纠正或不满（停、别擅自、记成规则）；工作在局部问题上打转 | 按情境决定直接做还是先提议，被叫停后先停再确认，用目标卡和全局回顾防止跑偏，把纠正整理成经你确认的触发规则；可选 hook 在规则适用的时刻注入 |
 
 [templates/](templates/README.md) 提供两份指令模板，适用于 Codex 和 Claude Code 同时使用的仓库：一份两边共用的 `AGENTS.md`，以及一份只写 Claude 专属规则、通过 `@AGENTS.md` 引用共用部分的精简 `CLAUDE.md`。
 
@@ -85,12 +85,12 @@ npx skills add LarsPh/research-agent-kit -g -a claude-code -s graphics-debug -y 
 npx skills add LarsPh/research-agent-kit -g -a claude-code -s long-run-experiments -y --copy
 ```
 
-与 agent 的协作约定（Codex、Claude Code、Gemini CLI 通用；可选的 hook 脚本只依赖 Python 3，见 skill 内
+让 agent 守住你的意图（Codex、Claude Code、Gemini CLI 通用；可选的 hook 脚本只依赖 Python 3，见 skill 内
 `references/hooks.md`，没有 hook 的环境用 `references/no-hooks.md`）：
 
 ```sh
-npx skills add LarsPh/research-agent-kit -g -a claude-code -s working-agreement -y --copy
-npx skills add LarsPh/research-agent-kit -g -a codex -s working-agreement -y --copy
+npx skills add LarsPh/research-agent-kit -g -a claude-code -s intent-keeper -y --copy
+npx skills add LarsPh/research-agent-kit -g -a codex -s intent-keeper -y --copy
 ```
 
 报告与表达类（建议一起安装。`academic-slides` 会读取两个表达类 skill，只调整版式时则不会；做日语 slides 时还会读取 `cgg-japanese-slides`）：

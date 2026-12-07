@@ -25,13 +25,13 @@ Generalize one level, not more: "never rewrite a whole paragraph after a word-le
 Show the exact rule and where it will live. Write it only after the user confirms, then remove the entry
 from the queue. If it conflicts with an existing rule, show both and ask which wins; replace the loser.
 
-- `prompt` rules: `.agent/agreement.json` under `prompt_rules` (`id`, `pattern`, `text`); the hook reads it.
+- `prompt` rules: `.agent/intent-keeper.json` under `prompt_rules` (`id`, `pattern`, `text`); the hook reads it.
 - `path` rules: add the path fragment to `.agent/controlled-paths.txt`.
 - `situation` rules: one line each in `.agent/triggers.md` as `- <moment> → <what to do>`; the hook
   re-injects this file at session start and after compaction, so keep it under about 1,500 characters.
   Without hooks, add the line to the always-loaded instructions instead ([no-hooks.md](no-hooks.md)).
 
-Rules that hold across projects go to the user-level file (`~/.agent/agreement.json` for prompt rules)
+Rules that hold across projects go to the user-level file (`~/.agent/intent-keeper.json` for prompt rules)
 after the user says so. Project specifics never go there.
 
 ## Keep the set small

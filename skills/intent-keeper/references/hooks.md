@@ -1,7 +1,7 @@
 # Optional Agent Hooks
 
 The skill works without hooks; where an agent has none, the skill text and
-[no-hooks.md](no-hooks.md) are the whole mechanism. Where it has them, `scripts/agreement_hook.py` adds
+[no-hooks.md](no-hooks.md) are the whole mechanism. Where it has them, `scripts/intent_keeper_hook.py` adds
 each rule at the moment it applies. It needs only Python 3, reads the event name from the payload, and
 runs unchanged on Claude Code, Codex, and Gemini CLI.
 
@@ -13,7 +13,7 @@ runs unchanged on Claude Code, Codex, and Gemini CLI.
 | After a tool | `PostToolUse` | `AfterTool` | One progress note after 15 calls; a self-check with the goal restated every 40 calls |
 
 Counters reset at each user message. Prompt rules come from `default_rules.json`, then
-`~/.agent/agreement.json`, then the project's `.agent/agreement.json`; a later file overrides a rule with
+`~/.agent/intent-keeper.json`, then the project's `.agent/intent-keeper.json`; a later file overrides a rule with
 the same `id` and can change the thresholds.
 
 ## Install
@@ -29,12 +29,12 @@ message that starts with `问:`; the reply should answer without changing anythi
 {
   "hooks": {
     "SessionStart": [{"matcher": "startup|resume|compact",
-      "hooks": [{"type": "command", "command": "python3 SKILL_DIR/scripts/agreement_hook.py"}]}],
-    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 SKILL_DIR/scripts/agreement_hook.py"}]}],
+      "hooks": [{"type": "command", "command": "python3 SKILL_DIR/scripts/intent_keeper_hook.py"}]}],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 SKILL_DIR/scripts/intent_keeper_hook.py"}]}],
     "PreToolUse": [{"matcher": "Edit|Write|MultiEdit|NotebookEdit",
-      "hooks": [{"type": "command", "command": "python3 SKILL_DIR/scripts/agreement_hook.py"}]}],
+      "hooks": [{"type": "command", "command": "python3 SKILL_DIR/scripts/intent_keeper_hook.py"}]}],
     "PostToolUse": [{"matcher": "*",
-      "hooks": [{"type": "command", "command": "python3 SKILL_DIR/scripts/agreement_hook.py"}]}]
+      "hooks": [{"type": "command", "command": "python3 SKILL_DIR/scripts/intent_keeper_hook.py"}]}]
   }
 }
 ```

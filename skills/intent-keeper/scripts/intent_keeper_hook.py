@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agent hook for the working-agreement skill. Injects a rule at the moment it applies; never blocks.
+"""Agent hook for the intent-keeper skill. Injects a rule at the moment it applies; never blocks.
 
 One script for Claude Code, Codex and Gemini CLI; it reads the event name from the payload:
   session start  (SessionStart): goal card head, situation rules, pending corrections.
@@ -10,7 +10,7 @@ One script for Claude Code, Codex and Gemini CLI; it reads the event name from t
                  the goal restated every M calls.
 
 Project files live in $AGREEMENT_DIR or <cwd>/.agent: goal.md, triggers.md, controlled-paths.txt,
-agreement.json, corrections.jsonl, hooks.log. User-level rule overrides: ~/.agent/agreement.json.
+intent-keeper.json, corrections.jsonl, hooks.log. User-level rule overrides: ~/.agent/intent-keeper.json.
 Prints nothing when nothing applies. Every error is caught and the exit status is always 0.
 """
 
@@ -34,7 +34,7 @@ def load_json(path):
 
 def load_config(agent_dir):
     cfg = load_json(HERE / "default_rules.json")
-    for extra in (Path.home() / ".agent" / "agreement.json", agent_dir / "agreement.json"):
+    for extra in (Path.home() / ".agent" / "intent-keeper.json", agent_dir / "intent-keeper.json"):
         over = load_json(extra)
         rules = {r["id"]: r for r in cfg.get("prompt_rules", []) if "id" in r}
         for r in over.pop("prompt_rules", []) or []:
@@ -113,7 +113,7 @@ def handle(ev):
     agent_dir = Path(os.environ.get("AGREEMENT_DIR") or cwd / ".agent")
     cfg = load_config(agent_dir)
     sid = re.sub(r"[^\w-]", "", str(ev.get("session_id") or "nosession"))
-    state = os.path.join(tempfile.gettempdir(), f"working_agreement_{sid}")
+    state = os.path.join(tempfile.gettempdir(), f"intent_keeper_{sid}")
     out, fired = [], []
 
     if kind == "session":
@@ -127,7 +127,7 @@ def handle(ev):
         if pending:
             out.append(f"{pending} queued correction(s) in .agent/corrections.jsonl wait for review with the user.")
         if out:
-            out.insert(0, "[working agreement: background, not the user's words]")
+            out.insert(0, "[intent-keeper: background, not the user's words]")
             fired.append("session")
         text = "\n".join(out)
         limit = cfg.get("session_max_chars", 1500)
@@ -135,7 +135,7 @@ def handle(ev):
 
     elif kind == "prompt":
         tmp = Path(tempfile.gettempdir())
-        for f in tmp.glob(f"working_agreement_{sid}.*"):
+        for f in tmp.glob(f"intent_keeper_{sid}.*"):
             try:
                 f.unlink()
             except OSError:
