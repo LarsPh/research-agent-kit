@@ -43,7 +43,7 @@ computing environment.
 | [cgg-academic-english](skills/cgg-academic-english/SKILL.md) | you write or review English research text (papers, theses, abstracts, summaries) | Lab house standard taken from written reviewer comments: story, readability, self-contained background, claims, conclusion |
 | [graphics-debug](skills/graphics-debug/SKILL.md) | a render, reconstruction, pose, or side-by-side comparison looks wrong | Turn what an image shows into ranked candidate causes and confirm each with a numeric check |
 | [long-run-experiments](skills/long-run-experiments/SKILL.md) | you leave experiments running unattended (overnight, 长跑, 挂一晚上) or GPUs sit idle while work is queued | Run experiments without supervision: detached jobs with done markers, a GPU queue, questions that block only when they must, resume without polling, and a report gate |
-| [working-agreement](skills/working-agreement/SKILL.md) | you start a research line with an agent; you stop, correct, or object to it (停, 别擅自, 记成规则); work circles a local problem | Act or propose by situation, stop and confirm after an objection, keep a goal card with global reviews, and turn corrections into confirmed trigger rules; optional hooks inject each rule when it applies |
+| [intent-keeper](skills/intent-keeper/SKILL.md) | you start a research line with an agent; you stop, correct, or object to it (停, 别擅自, 记成规则); work circles a local problem | Act or propose by situation, stop and confirm after an objection, keep a goal card with global reviews, and turn corrections into confirmed trigger rules; optional hooks inject each rule when it applies |
 
 [templates/](templates/README.md) holds a shared `AGENTS.md` and a thin `CLAUDE.md` bridge for repositories
 that Codex and Claude Code both work in.
@@ -95,10 +95,12 @@ Unattended long runs (scripts need only Python 3; the two Claude Code hooks are 
 npx skills add LarsPh/research-agent-kit -g -a claude-code -s long-run-experiments -y --copy
 ```
 
-Working agreement with the agent (the hook script needs only Python 3 and is optional, see the skill's `references/claude-code-hooks.md`):
+Keeping the agent on your intent (works for Codex, Claude Code, and Gemini CLI; the optional hook script needs
+only Python 3, see the skill's `references/hooks.md`, and agents without hooks use `references/no-hooks.md`):
 
 ```sh
-npx skills add LarsPh/research-agent-kit -g -a claude-code -s working-agreement -y --copy
+npx skills add LarsPh/research-agent-kit -g -a claude-code -s intent-keeper -y --copy
+npx skills add LarsPh/research-agent-kit -g -a codex -s intent-keeper -y --copy
 ```
 
 Presentation and expression (install together; `academic-slides` reads the expression skills by relative

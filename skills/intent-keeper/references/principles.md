@@ -12,7 +12,7 @@
 - Collaborative agents beat autonomous ones with real users, but situational awareness failures are common
   and a "you may communicate" action alone does not fix them ([Co-Gym](https://arxiv.org/abs/2412.15701)).
 
-So the agreement stays at about a dozen principles, and specific rules live with their triggers.
+So the principles stay at about a dozen principles, and specific rules live with their triggers.
 
 ## Principles
 

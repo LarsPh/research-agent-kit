@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Keeper"
+  short_description: "Act or propose by situation, stop on objection, keep the goal in view, turn corrections into rules."
+  default_prompt: "Use $intent-keeper to set up a goal card for this research line and keep to my intent."

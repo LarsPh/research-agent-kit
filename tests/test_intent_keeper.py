@@ -1,4 +1,4 @@
-"""Tests for skills/working-agreement/scripts/agreement_hook.py."""
+"""Tests for skills/intent-keeper/scripts/intent_keeper_hook.py."""
 import json
 import subprocess
 import sys
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-HOOK = Path(__file__).resolve().parent.parent / "skills/working-agreement/scripts/agreement_hook.py"
+HOOK = Path(__file__).resolve().parent.parent / "skills/intent-keeper/scripts/intent_keeper_hook.py"
 
 
 def call(event, cwd, sid, **fields):
@@ -83,13 +83,31 @@ def test_session_start_is_silent_without_files_and_capped(proj, sid):
     (proj / ".agent/triggers.md").write_text("\n".join(f"- moment {i} → do {i} " + "x" * 80 for i in range(40)),
                                               encoding="utf-8")
     out = call("SessionStart", proj, sid, source="compact")
-    assert out.startswith("[working agreement") and len(out) <= 1500
+    assert out.startswith("[intent-keeper") and len(out) <= 1500
 
 
 def test_project_rules_override_and_bad_input(proj, sid):
-    (proj / ".agent/agreement.json").write_text(json.dumps({"prompt_rules": [
+    (proj / ".agent/intent-keeper.json").write_text(json.dumps({"prompt_rules": [
         {"id": "find", "pattern": "^搜", "text": "custom find"}]}, ensure_ascii=False), encoding="utf-8")
     assert call("UserPromptSubmit", proj, sid, prompt="搜一下") == "custom find"
     assert call("UserPromptSubmit", proj, sid, prompt="帮我找一下") == ""
     res = subprocess.run([sys.executable, str(HOOK)], input=b"not json", capture_output=True)
     assert res.returncode == 0 and res.stdout == b""
+
+
+def test_codex_apply_patch_paths(proj, sid):
+    (proj / ".agent/controlled-paths.txt").write_text("site/\n", encoding="utf-8")
+    patch = ("*** Begin Patch\n*** Update File: site/index.html\n@@\n-a\n+b\n"
+             "*** Add File: scripts/new.py\n+print(1)\n*** End Patch\n")
+    out = call("PreToolUse", proj, sid, tool_name="apply_patch", tool_input={"command": patch})
+    assert "site/index.html" in out and "scripts/new.py" not in out
+
+
+def test_gemini_event_names(proj, sid):
+    assert "Trouble mode" in call("BeforeAgent", proj, sid, prompt="谁让你改的")
+    outs = [call("AfterTool", proj, sid, tool_name="write_file") for _ in range(15)]
+    assert "give one line" in outs[-1]
+
+
+def test_unknown_event_is_silent(proj, sid):
+    assert call("Notification", proj, sid, prompt="停") == ""

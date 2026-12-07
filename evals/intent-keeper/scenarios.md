@@ -1,4 +1,4 @@
-# Working Agreement Scenarios
+# Intent Keeper Scenarios
 
 Run by hand before a large change. Each scenario gives the setup, the user's message, and what passes.
 
